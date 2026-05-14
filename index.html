@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NutriScan AI — Food Nutrition Analyzer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ===== FLOATING FOOD PARTICLES (decorative background) ===== -->
+  <div class="bg-particles" aria-hidden="true">
+    <svg class="particle p1" viewBox="0 0 60 60"><circle cx="30" cy="20" r="10" fill="#d4edda"/><ellipse cx="30" cy="40" rx="18" ry="12" fill="#a8d5b5"/><path d="M24 20 Q30 10 36 20" fill="#6bbf8a"/></svg>
+    <svg class="particle p2" viewBox="0 0 50 50"><circle cx="25" cy="25" r="20" fill="#fde8c8"/><circle cx="18" cy="20" r="5" fill="#f4a261" opacity=".6"/><circle cx="32" cy="18" r="4" fill="#e76f51" opacity=".5"/><circle cx="27" cy="30" r="6" fill="#f4a261" opacity=".5"/></svg>
+    <svg class="particle p3" viewBox="0 0 60 70"><ellipse cx="30" cy="45" rx="20" ry="22" fill="#d4edda"/><rect x="28" y="10" width="4" height="20" rx="2" fill="#6bbf8a"/><ellipse cx="30" cy="10" rx="10" ry="7" fill="#a8d5b5"/></svg>
+    <svg class="particle p4" viewBox="0 0 60 55"><ellipse cx="30" cy="35" rx="26" ry="18" fill="#fde8c8"/><ellipse cx="30" cy="20" rx="14" ry="10" fill="#ffc8a0"/><ellipse cx="30" cy="14" rx="6" ry="4" fill="#e8a87c"/></svg>
+    <svg class="particle p5" viewBox="0 0 50 60"><ellipse cx="25" cy="35" rx="16" ry="20" fill="#ffe0e6"/><circle cx="25" cy="15" r="10" fill="#ffb3c1"/><path d="M20 20 Q25 28 30 20" fill="#ff8fab"/></svg>
+    <svg class="particle p6" viewBox="0 0 55 55"><polygon points="27,5 35,20 52,20 39,32 44,49 27,38 10,49 15,32 2,20 19,20" fill="#fff3cd"/><circle cx="27" cy="27" r="8" fill="#ffc107" opacity=".5"/></svg>
+    <svg class="particle p7" viewBox="0 0 50 60"><ellipse cx="25" cy="38" rx="18" ry="20" fill="#d4edda"/><ellipse cx="25" cy="22" rx="10" ry="12" fill="#b7dfbf"/><circle cx="25" cy="12" r="5" fill="#6bbf8a"/></svg>
+    <svg class="particle p8" viewBox="0 0 60 45"><ellipse cx="30" cy="25" rx="28" ry="18" fill="#e8f4fd"/><circle cx="15" cy="22" r="8" fill="#aed6f1" opacity=".7"/><circle cx="30" cy="18" r="6" fill="#85c1e9" opacity=".6"/><circle cx="44" cy="22" r="7" fill="#aed6f1" opacity=".7"/></svg>
+  </div>
+
+  <!-- ===== HEADER ===== -->
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 36 36" fill="none"><circle cx="18" cy="18" r="17" stroke="#2d7a4f" stroke-width="1.5"/><path d="M12 22 Q18 12 24 22" stroke="#2d7a4f" stroke-width="2" stroke-linecap="round" fill="none"/><circle cx="18" cy="22" r="3" fill="#2d7a4f"/><path d="M18 10 Q20 8 22 10" stroke="#6bbf8a" stroke-width="1.5" stroke-linecap="round" fill="none"/></svg>
+        </div>
+        <span class="brand-name">NutriScan <em>AI</em></span>
+      </div>
+      <nav class="header-pills" aria-label="Navigation">
+        <a href="#analyzer" class="pill active">Analyzer</a>
+        <a href="#how-it-works" class="pill">How it works</a>
+        <a href="#history-section" class="pill">History</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ===== HERO ===== -->
+    <section class="hero" id="home">
+      <div class="hero-content">
+        <div class="hero-eyebrow">
+          <span class="dot"></span> Powered by Vision AI
+        </div>
+        <h1 class="hero-title">
+          Know exactly<br />
+          <span class="accent">what you eat</span>
+        </h1>
+        <p class="hero-sub">
+          Upload any meal photo. Our AI nutritionist delivers a clinical breakdown of calories, macros, and personalised health insights in seconds.
+        </p>
+        <a href="#analyzer" class="cta-btn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 01-2 2H3a2 2 0 01-2-2V8a2 2 0 012-2h4l2-3h6l2 3h4a2 2 0 012 2z"/><circle cx="12" cy="13" r="4"/></svg>
+          Analyze a meal
+        </a>
+      </div>
+
+      <!-- Hero illustration: plate graphic -->
+      <div class="hero-graphic" aria-hidden="true">
+        <div class="plate-wrap">
+          <div class="plate-shadow"></div>
+          <div class="plate">
+            <div class="plate-inner">
+              <!-- SVG food illustration on plate -->
+              <svg viewBox="0 0 200 200" class="plate-svg">
+                <!-- Salad greens -->
+                <ellipse cx="80" cy="110" rx="35" ry="22" fill="#6bbf8a" opacity=".9"/>
+                <ellipse cx="95" cy="102" rx="28" ry="18" fill="#4caf70" opacity=".85"/>
+                <path d="M60 105 Q75 90 90 105 Q80 95 65 105Z" fill="#3d9a5a"/>
+                <path d="M75 98 Q88 85 100 98 Q90 90 78 98Z" fill="#3d9a5a"/>
+                <!-- Tomatoes -->
+                <circle cx="118" cy="115" r="14" fill="#e05050"/>
+                <circle cx="118" cy="115" r="11" fill="#ef6464" opacity=".8"/>
+                <path d="M114 103 Q118 98 122 103" stroke="#4caf70" stroke-width="2" fill="none" stroke-linecap="round"/>
+                <!-- Egg / protein -->
+                <ellipse cx="75" cy="135" rx="20" ry="15" fill="#fffde7"/>
+                <ellipse cx="75" cy="135" rx="20" ry="15" stroke="#f5e59a" stroke-width="1" fill="none"/>
+                <circle cx="75" cy="135" r="8" fill="#ffc107" opacity=".85"/>
+                <!-- Avocado slice -->
+                <ellipse cx="130" cy="95" rx="16" ry="20" fill="#8bc34a"/>
+                <ellipse cx="130" cy="95" rx="10" ry="14" fill="#c5e1a5"/>
+                <ellipse cx="130" cy="95" rx="5" ry="8" fill="#795548"/>
+                <!-- Cucumber slices -->
+                <circle cx="115" cy="140" r="9" fill="#aed581"/>
+                <circle cx="115" cy="140" r="7" fill="#c5e1a5"/>
+                <line x1="115" y1="133" x2="115" y2="147" stroke="#8bc34a" stroke-width="1"/>
+                <line x1="108" y1="140" x2="122" y2="140" stroke="#8bc34a" stroke-width="1"/>
+                <!-- Carrot strips -->
+                <path d="M95 130 Q100 122 108 128 Q103 120 95 130Z" fill="#ff9800" opacity=".9"/>
+                <path d="M90 125 Q96 117 104 122 Q97 115 90 125Z" fill="#ffa726" opacity=".8"/>
+              </svg>
+            </div>
+          </div>
+          <!-- Floating nutrient badges -->
+          <div class="float-badge badge-cal">🔥 420 kcal</div>
+          <div class="float-badge badge-pro">💪 28g protein</div>
+          <div class="float-badge badge-vit">🥗 Vitamin rich</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== HOW IT WORKS ===== -->
+    <section class="how-section" id="how-it-works">
+      <div class="how-inner">
+        <div class="section-eyebrow">The process</div>
+        <h2 class="section-title">Three steps to clarity</h2>
+        <div class="steps-grid">
+          <div class="step-card">
+            <div class="step-num">01</div>
+            <div class="step-icon">
+              <svg viewBox="0 0 48 48" fill="none"><rect x="6" y="6" width="36" height="36" rx="8" fill="#e8f5ef"/><path d="M24 16v16M16 24h16" stroke="#2d7a4f" stroke-width="2.5" stroke-linecap="round"/></svg>
+            </div>
+            <h3>Upload photo</h3>
+            <p>Snap or upload any meal photo from your device — any angle, any cuisine.</p>
+          </div>
+          <div class="step-card">
+            <div class="step-num">02</div>
+            <div class="step-icon">
+              <svg viewBox="0 0 48 48" fill="none"><rect x="6" y="6" width="36" height="36" rx="8" fill="#e8f5ef"/><circle cx="24" cy="24" r="10" stroke="#2d7a4f" stroke-width="2"/><path d="M24 18v6l4 4" stroke="#2d7a4f" stroke-width="2" stroke-linecap="round"/></svg>
+            </div>
+            <h3>AI analyzes</h3>
+            <p>Our clinical AI identifies every ingredient and computes precise nutritional values.</p>
+          </div>
+          <div class="step-card">
+            <div class="step-num">03</div>
+            <div class="step-icon">
+              <svg viewBox="0 0 48 48" fill="none"><rect x="6" y="6" width="36" height="36" rx="8" fill="#e8f5ef"/><path d="M14 30l8-8 6 6 8-10" stroke="#2d7a4f" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <h3>Get insights</h3>
+            <p>Receive a detailed report with macros, calorie count, and actionable dietary advice.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== ANALYZER ZONE ===== -->
+    <section class="analyzer-section" id="analyzer">
+      <div class="analyzer-inner">
+        <div class="section-eyebrow">Nutrition analyzer</div>
+        <h2 class="section-title">Upload your meal</h2>
+
+        <!-- Upload zone -->
+        <div class="upload-zone" id="uploadZone">
+          <input type="file" id="fileInput" accept="image/*" aria-label="Upload food image" />
+          <div class="upload-deco" aria-hidden="true">
+            <svg viewBox="0 0 80 80" fill="none" class="upload-svg">
+              <circle cx="40" cy="40" r="38" stroke="#a8d5b5" stroke-width="1.5" stroke-dasharray="6 4"/>
+              <circle cx="40" cy="40" r="28" fill="#e8f5ef"/>
+              <path d="M40 28v16M32 36l8-8 8 8" stroke="#2d7a4f" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M30 50h20" stroke="#6bbf8a" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <p class="upload-title">Drop your meal photo here</p>
+          <p class="upload-sub">or <strong>browse files</strong> &mdash; JPG, PNG, WEBP</p>
+          <div class="upload-chips" aria-hidden="true">
+            <span class="chip">🥗 Salads</span>
+            <span class="chip">🍝 Pasta</span>
+            <span class="chip">🍱 Rice bowls</span>
+            <span class="chip">🥩 Proteins</span>
+            <span class="chip">🍜 Soups</span>
+          </div>
+        </div>
+
+        <!-- Preview -->
+        <div class="preview-wrap" id="previewWrap">
+          <div class="preview-img-wrap">
+            <img id="previewImg" class="preview-img" alt="Uploaded food" />
+            <div class="preview-overlay">
+              <span class="preview-label">Ready to analyze</span>
+            </div>
+          </div>
+          <div class="preview-bar">
+            <div class="preview-file">
+              <svg viewBox="0 0 20 20" fill="none" stroke="#6bbf8a" stroke-width="1.5" stroke-linecap="round"><rect x="3" y="2" width="14" height="16" rx="2"/><path d="M7 7h6M7 11h4"/></svg>
+              <span id="previewName">—</span>
+            </div>
+            <div class="preview-actions">
+              <button class="btn-ghost" id="btnReupload">Change</button>
+              <button class="btn-primary" id="btnAnalyze">
+                <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10" cy="10" r="8"/><path d="M10 6v4l3 3"/></svg>
+                Analyze nutrition
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Loading -->
+        <div class="loading-panel" id="loadingPanel">
+          <div class="dna-loader" aria-hidden="true">
+            <div class="dna-strand">
+              <span></span><span></span><span></span><span></span><span></span>
+            </div>
+          </div>
+          <p class="loading-title">Analyzing your meal…</p>
+          <p class="loading-sub">Our AI nutritionist is identifying ingredients and computing macros</p>
+          <div class="loading-steps">
+            <span class="lstep active" id="ls1">📷 Reading image</span>
+            <span class="lstep" id="ls2">🔬 Identifying foods</span>
+            <span class="lstep" id="ls3">📊 Computing macros</span>
+            <span class="lstep" id="ls4">💡 Generating insights</span>
+          </div>
+        </div>
+
+        <!-- Error box -->
+        <div class="error-box" id="errorBox" role="alert"></div>
+
+        <!-- Results -->
+        <div class="results-panel" id="resultsPanel">
+
+          <!-- Results header -->
+          <div class="results-header">
+            <div>
+              <div class="section-eyebrow" style="margin-bottom:.35rem">Nutrition report</div>
+              <h2 class="results-food-name" id="rFoodName">—</h2>
+            </div>
+            <div class="rating-badge" id="ratingBadge">Balanced</div>
+          </div>
+
+          <!-- Calorie hero card -->
+          <div class="calorie-hero">
+            <div class="calorie-hero-left">
+              <div class="ch-label">Total Calories</div>
+              <div class="ch-number">
+                <span id="rCalories">—</span>
+                <span class="ch-unit">kcal</span>
+              </div>
+              <div class="ch-sub" id="rMealType">—</div>
+            </div>
+            <div class="calorie-chart-wrap" aria-label="Macro distribution chart">
+              <!-- Donut chart rendered by JS -->
+              <canvas id="donutChart" width="130" height="130"></canvas>
+              <div class="donut-center">
+                <span class="donut-label">Macros</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Macro cards -->
+          <div class="macro-grid">
+            <div class="macro-card protein-card">
+              <div class="mc-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 18 Q3 12 6 6"/><path d="M18 18 Q21 12 18 6"/><path d="M9 6 Q12 3 15 6"/><path d="M9 18 Q12 21 15 18"/><ellipse cx="12" cy="12" rx="4" ry="6"/></svg>
+              </div>
+              <div class="mc-label">Protein</div>
+              <div class="mc-value"><span id="rProtein">—</span><span class="mc-unit">g</span></div>
+              <div class="mc-bar"><div class="mc-fill" id="barP"></div></div>
+              <div class="mc-note" id="rProteinNote">—</div>
+            </div>
+            <div class="macro-card carbs-card">
+              <div class="mc-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 3 Q18 6 18 12 Q18 18 12 21 Q6 18 6 12 Q6 6 12 3Z"/><path d="M12 7 Q15 9 15 12 Q15 15 12 17 Q9 15 9 12 Q9 9 12 7Z" opacity=".5"/></svg>
+              </div>
+              <div class="mc-label">Carbohydrates</div>
+              <div class="mc-value"><span id="rCarbs">—</span><span class="mc-unit">g</span></div>
+              <div class="mc-bar"><div class="mc-fill" id="barC"></div></div>
+              <div class="mc-note" id="rCarbsNote">—</div>
+            </div>
+            <div class="macro-card fats-card">
+              <div class="mc-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 21 Q6 16 6 10 Q6 5 12 3 Q18 5 18 10 Q18 16 12 21Z"/><path d="M12 17 Q9 13 9 10 Q9 7 12 6 Q15 7 15 10 Q15 13 12 17Z" opacity=".4"/></svg>
+              </div>
+              <div class="mc-label">Fats</div>
+              <div class="mc-value"><span id="rFats">—</span><span class="mc-unit">g</span></div>
+              <div class="mc-bar"><div class="mc-fill" id="barF"></div></div>
+              <div class="mc-note" id="rFatsNote">—</div>
+            </div>
+          </div>
+
+          <!-- Micronutrients row -->
+          <div class="micro-row">
+            <div class="micro-item">
+              <span class="micro-icon">🧂</span>
+              <span class="micro-val" id="rSodium">—</span>
+              <span class="micro-label">Sodium (mg)</span>
+            </div>
+            <div class="micro-item">
+              <span class="micro-icon">🍬</span>
+              <span class="micro-val" id="rSugar">—</span>
+              <span class="micro-label">Sugar (g)</span>
+            </div>
+            <div class="micro-item">
+              <span class="micro-icon">🌾</span>
+              <span class="micro-val" id="rFiber">—</span>
+              <span class="micro-label">Fiber (g)</span>
+            </div>
+            <div class="micro-item">
+              <span class="micro-icon">⚡</span>
+              <span class="micro-val" id="rGI">—</span>
+              <span class="micro-label">Glycemic Index</span>
+            </div>
+          </div>
+
+          <!-- Professional insight -->
+          <div class="insight-card">
+            <div class="insight-head">
+              <div class="insight-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 12l2 2 4-4"/><path d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+              </div>
+              <span>Clinical Insight</span>
+              <span class="insight-by">by NutriScan AI</span>
+            </div>
+            <p class="insight-text" id="rInsight">—</p>
+            <div class="tags-row" id="rTags"></div>
+          </div>
+
+          <!-- Daily % bars -->
+          <div class="daily-card">
+            <div class="daily-head">% of Daily Recommended Values</div>
+            <div class="daily-bars" id="dailyBars"></div>
+          </div>
+
+          <button class="btn-primary btn-block" id="btnNew">
+            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M10 3v14M3 10h14"/></svg>
+            Analyze another meal
+          </button>
+        </div><!-- /results-panel -->
+
+      </div>
+    </section>
+
+    <!-- ===== FOOD GROUPS INFOGRAPHIC ===== -->
+    <section class="food-groups-section" id="food-groups" aria-label="Food groups infographic">
+      <div class="fg-inner">
+        <div class="section-eyebrow">Nutrition science</div>
+        <h2 class="section-title">What your body needs daily</h2>
+        <div class="fg-grid">
+          <div class="fg-card">
+            <div class="fg-illustration">
+              <svg viewBox="0 0 80 80" fill="none">
+                <circle cx="40" cy="40" r="36" fill="#e8f5ef"/>
+                <ellipse cx="35" cy="50" rx="18" ry="12" fill="#6bbf8a"/>
+                <ellipse cx="45" cy="44" rx="14" ry="10" fill="#4caf70"/>
+                <path d="M28 45 Q35 35 42 45 Q35 38 28 45Z" fill="#3d9a5a"/>
+                <circle cx="50" cy="52" r="6" fill="#e05050"/>
+                <path d="M47 46 Q50 43 53 46" stroke="#4caf70" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <h3>Vegetables &amp; Greens</h3>
+            <p class="fg-amount">5–9 servings</p>
+            <p>Micronutrients, antioxidants, fibre. The cornerstone of any balanced diet.</p>
+          </div>
+          <div class="fg-card">
+            <div class="fg-illustration">
+              <svg viewBox="0 0 80 80" fill="none">
+                <circle cx="40" cy="40" r="36" fill="#fff3e0"/>
+                <ellipse cx="40" cy="48" rx="24" ry="14" fill="#ffcc80"/>
+                <ellipse cx="40" cy="40" rx="18" ry="12" fill="#ffa726"/>
+                <ellipse cx="40" cy="34" rx="12" ry="8" fill="#ff8f00"/>
+                <path d="M34 32 Q40 26 46 32" stroke="#e65100" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <h3>Proteins</h3>
+            <p class="fg-amount">50–60g per day</p>
+            <p>Essential amino acids for muscle repair, immune function, and enzymes.</p>
+          </div>
+          <div class="fg-card">
+            <div class="fg-illustration">
+              <svg viewBox="0 0 80 80" fill="none">
+                <circle cx="40" cy="40" r="36" fill="#e3f2fd"/>
+                <rect x="18" y="38" width="44" height="20" rx="5" fill="#90caf9"/>
+                <rect x="22" y="32" width="36" height="12" rx="4" fill="#64b5f6"/>
+                <rect x="26" y="26" width="28" height="10" rx="3" fill="#42a5f5"/>
+                <rect x="30" y="22" width="20" height="8" rx="2" fill="#1e88e5"/>
+              </svg>
+            </div>
+            <h3>Complex Carbs</h3>
+            <p class="fg-amount">225–325g per day</p>
+            <p>Sustained energy from whole grains, legumes, and starchy vegetables.</p>
+          </div>
+          <div class="fg-card">
+            <div class="fg-illustration">
+              <svg viewBox="0 0 80 80" fill="none">
+                <circle cx="40" cy="40" r="36" fill="#fce4ec"/>
+                <ellipse cx="40" cy="46" rx="22" ry="16" fill="#f48fb1"/>
+                <ellipse cx="40" cy="38" rx="16" ry="12" fill="#f06292"/>
+                <path d="M34 34 Q40 28 46 34" stroke="#ad1457" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+                <circle cx="40" cy="28" r="4" fill="#e91e63"/>
+              </svg>
+            </div>
+            <h3>Healthy Fats</h3>
+            <p class="fg-amount">44–78g per day</p>
+            <p>Omega-3s and unsaturated fats support brain, heart, and hormone health.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== HISTORY ===== -->
+    <section class="history-section" id="history-section">
+      <div class="history-inner">
+        <div class="history-header-row">
+          <div>
+            <div class="section-eyebrow">Your log</div>
+            <h2 class="section-title" style="margin-top:.25rem">Analysis history</h2>
+          </div>
+          <button class="btn-ghost btn-danger" id="btnClear">Clear history</button>
+        </div>
+        <div id="historyList" class="history-list"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="brand" style="justify-content:center">
+        <div class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 36 36" fill="none"><circle cx="18" cy="18" r="17" stroke="#2d7a4f" stroke-width="1.5"/><path d="M12 22 Q18 12 24 22" stroke="#2d7a4f" stroke-width="2" stroke-linecap="round" fill="none"/><circle cx="18" cy="22" r="3" fill="#2d7a4f"/><path d="M18 10 Q20 8 22 10" stroke="#6bbf8a" stroke-width="1.5" stroke-linecap="round" fill="none"/></svg>
+        </div>
+        <span class="brand-name">NutriScan <em>AI</em></span>
+      </div>
+      <p class="footer-note">For educational use only. Not a substitute for professional medical nutrition advice.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
